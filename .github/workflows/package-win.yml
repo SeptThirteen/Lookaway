@@ -1,0 +1,58 @@
+name: Package Windows App
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore Lookaway.sln
+
+      - name: Publish self-contained win-x64 single-file
+        run: >-
+          dotnet publish src/Lookaway.App/Lookaway.App.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          /p:PublishSingleFile=true
+          /p:IncludeNativeLibrariesForSelfExtract=true
+          /p:DebugType=None
+          /p:DebugSymbols=false
+          -o publish/win-x64
+
+      - name: Zip package
+        shell: pwsh
+        run: |
+          if (Test-Path publish/Lookaway-win-x64-selfcontained.zip) {
+            Remove-Item publish/Lookaway-win-x64-selfcontained.zip -Force
+          }
+          Compress-Archive -Path publish/win-x64/* -DestinationPath publish/Lookaway-win-x64-selfcontained.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lookaway-win-x64-selfcontained
+          path: publish/Lookaway-win-x64-selfcontained.zip
+
+      - name: Attach zip to GitHub Release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/Lookaway-win-x64-selfcontained.zip
