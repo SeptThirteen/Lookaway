@@ -1,0 +1,71 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.pidb
+*.svclog
+*.pdb
+*.cache
+*.log
+*.dbmdl
+*.bak
+*.backup
+*.ncb
+*.opensdf
+*.sdf
+*.VC.db
+UpgradeLog.*
+# Build results
+[Dd]ebug*/
+[Rr]elease*/
+x64/ x86/ 
+[Bb]uild*/
+[Bb]in/
+[oO]bj/
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+# Rider
+.idea/
+*.sln.iml
+# user settings
+*.suo
+*.user
+*.userprefs
+# NuGet packages
+*.nupkg
+# Azure DevOps
+*.tfignore
+# NuGet
+obj/ 
+packages/
+# dotnet core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+# publish
+*.Publish.xml
+# npm
+node_modules/
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+# Mac
+.DS_Store
+# log
+*.log
+# others
+_ReSharper*
+*.DotSettings.user
