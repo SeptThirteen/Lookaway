@@ -3,52 +3,163 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Lookaway"
-    Width="520"
-    Height="280"
+    Width="560"
+    Height="560"
+    MinWidth="520"
+    MinHeight="500"
+    Background="{StaticResource Brush.Background}"
+    Foreground="{StaticResource Brush.TextPrimary}"
+    FontFamily="{StaticResource FontFamily.UI}"
+    FontSize="{StaticResource FontSize.Body}"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
     Closing="OnClosing"
     WindowStartupLocation="CenterScreen">
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="{StaticResource Spacing.WindowPadding}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-        <StackPanel>
-            <TextBlock FontSize="24" FontWeight="SemiBold" Text="Lookaway" />
-            <TextBlock Margin="0,10,0,0" Text="当前状态" />
-            <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding StatusText}" />
-            <TextBlock Margin="0,10,0,0" Text="当前累计工作时长" />
-            <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding ElapsedWorkText}" />
-            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                <TextBlock VerticalAlignment="Center" Text="工作时长(分钟)" />
-                <TextBox
-                    Width="72"
-                    Margin="10,0,8,0"
-                    VerticalContentAlignment="Center"
-                    Text="{Binding WorkMinutesInput, UpdateSourceTrigger=PropertyChanged}" />
-                <Button Command="{Binding ApplyWorkMinutesCommand}" Content="保存" />
-            </StackPanel>
-            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                <CheckBox
-                    VerticalAlignment="Center"
-                    Content="开机自启动"
-                    IsChecked="{Binding LaunchOnStartupEnabled, Mode=TwoWay}" />
-                <Button Margin="10,0,0,0" Command="{Binding ApplyLaunchOnStartupCommand}" Content="保存" />
-            </StackPanel>
-            <TextBlock
-                Margin="0,10,0,0"
-                Text="应用支持最小托盘操作：显示、暂停、恢复、退出。" />
-            <TextBlock Margin="0,8,0,0" Text="CSV 导出路径：" />
-            <TextBlock TextWrapping="Wrap" Text="{Binding ExportPathText}" />
-        </StackPanel>
+            <Border
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource CornerRadius.Panel}">
+                <StackPanel Margin="{StaticResource Spacing.WindowPadding}">
+                    <TextBlock FontSize="{StaticResource FontSize.Title}" FontWeight="SemiBold" Text="Lookaway" />
+                    <TextBlock
+                        Margin="{StaticResource Spacing.StackGap}"
+                        Foreground="{StaticResource Brush.TextSecondary}"
+                        Text="应用支持最小托盘操作：显示、暂停、恢复、退出。"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="应用支持最小托盘操作：显示、暂停、恢复、退出。" />
+                </StackPanel>
+            </Border>
 
-        <WrapPanel Grid.Row="1" Margin="0,16,0,0" ItemHeight="34" ItemWidth="110">
-            <Button Margin="0,0,8,8" Command="{Binding HideToTrayCommand}" Content="隐藏到托盘" />
-            <Button Margin="0,0,8,8" Command="{Binding ShowMainWindowCommand}" Content="显示主窗口" />
-            <Button Margin="0,0,8,8" Command="{Binding PauseRemindersCommand}" Content="暂停提醒" />
-            <Button Margin="0,0,8,8" Command="{Binding ResumeRemindersCommand}" Content="恢复提醒" />
-            <Button Margin="0,0,8,8" Command="{Binding ExportLogsCsvCommand}" Content="导出日志 CSV" />
-            <Button Margin="0,0,8,8" Command="{Binding ExitApplicationCommand}" Content="退出应用" />
-        </WrapPanel>
-    </Grid>
+            <Border
+                Grid.Row="1"
+                Margin="{StaticResource Spacing.SectionGap}"
+                Padding="{StaticResource Spacing.CardPadding}"
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource CornerRadius.Control}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="状态区" />
+                        <TextBlock Margin="{StaticResource Spacing.StackGap}" Foreground="{StaticResource Brush.TextSecondary}" Text="当前状态" />
+                        <TextBlock
+                            FontSize="{StaticResource FontSize.Heading}"
+                            FontWeight="SemiBold"
+                            Text="{Binding StatusText}"
+                            TextTrimming="CharacterEllipsis"
+                            ToolTip="{Binding StatusText}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock FontWeight="SemiBold" Text="工作进度" />
+                        <TextBlock Margin="{StaticResource Spacing.StackGap}" Foreground="{StaticResource Brush.TextSecondary}" Text="当前累计工作时长" />
+                        <TextBlock FontSize="{StaticResource FontSize.Heading}" FontWeight="SemiBold" Text="{Binding ElapsedWorkText}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border
+                Grid.Row="2"
+                Margin="{StaticResource Spacing.SectionGap}"
+                Padding="{StaticResource Spacing.CardPadding}"
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource CornerRadius.Control}">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="设置区" />
+                    <Grid Margin="{StaticResource Spacing.StackGap}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="工作时长(分钟)" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="72"
+                            MinWidth="72"
+                            Margin="{StaticResource Spacing.FieldInline}"
+                            VerticalContentAlignment="Center"
+                            Text="{Binding WorkMinutesInput, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="2" MinWidth="72" Command="{Binding ApplyWorkMinutesCommand}" Content="保存" />
+                    </Grid>
+                    <Grid Margin="{StaticResource Spacing.StackGap}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Content="开机自启动"
+                            IsChecked="{Binding LaunchOnStartupEnabled, Mode=TwoWay}" />
+                        <Button
+                            Grid.Column="1"
+                            MinWidth="72"
+                            Margin="{StaticResource Spacing.ButtonInline}"
+                            Command="{Binding ApplyLaunchOnStartupCommand}"
+                            Content="保存" />
+                    </Grid>
+                    <TextBlock Margin="{StaticResource Spacing.StackGap}" Foreground="{StaticResource Brush.TextSecondary}" Text="CSV 导出路径：" />
+                    <TextBlock
+                        MaxWidth="460"
+                        Text="{Binding ExportPathText, TargetNullValue=''}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding ExportPathText}" />
+                    <TextBlock Margin="{StaticResource Spacing.SmallTop}" Foreground="{StaticResource Brush.TextSecondary}" Text="尚未生成导出路径，导出后会显示在这里。">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ExportPathText}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ExportPathText}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Grid.Row="3"
+                Margin="{StaticResource Spacing.SectionGap}"
+                Padding="{StaticResource Spacing.CardPadding}"
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource CornerRadius.Control}">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="操作区" />
+                    <WrapPanel Margin="{StaticResource Spacing.StackGap}">
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding HideToTrayCommand}" Content="隐藏到托盘" />
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding ShowMainWindowCommand}" Content="显示主窗口" />
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding PauseRemindersCommand}" Content="暂停提醒" />
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding ResumeRemindersCommand}" Content="恢复提醒" />
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding ExportLogsCsvCommand}" Content="导出日志 CSV" />
+                        <Button Margin="{StaticResource Spacing.ActionButton}" MinWidth="100" Command="{Binding ExitApplicationCommand}" Content="退出应用" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Window>

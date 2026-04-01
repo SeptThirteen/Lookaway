@@ -69,3 +69,11 @@ $RECYCLE.BIN/
 # others
 _ReSharper*
 *.DotSettings.user
+
+# AI/自动生成辅助文件
+.github/prompts/
+.github/agents/
+.github/instructions/
+**/*.prompt.md
+**/*.agent.md
+**/*.instructions.md
