@@ -55,6 +55,10 @@ project.fragment.lock.json
 artifacts/
 # publish
 *.Publish.xml
+publish/
+**/publish/
+**/bin/
+**/obj/
 # npm
 node_modules/
 # OS
